@@ -35,7 +35,10 @@ export default defineConfig({
       tailwindcss()
     ],
     server: {
-      host: true
+      host: true,
+      // .env est monté par 1Password (tube nommé) : chaque lecture change sa date,
+      // Vite y voit une modification et redémarre en boucle → connexions coupées.
+      watch: { ignored: ['**/.env'] }
     },
     build: {
       rollupOptions: {
