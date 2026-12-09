@@ -1,0 +1,130 @@
+---
+/**
+ * Bandeau « À la une » : actus et offres du moment, affiché DANS le Hero à la place du
+ * message d'accueil (voir Hero.astro, qui garde ce message en secours s'il n'y a aucune actu).
+ * Contenu : src/data/actualites.ts. La homepage est prérendue → les actus expirées sont
+ * retirées au build ET masquées côté navigateur (data-debut / data-fin) ; si toutes sont
+ * expirées côté navigateur, le script réaffiche le message d'accueil (#hero-accueil).
+ */
+import type { Actualite } from "../data/actualites";
+
+interface Props {
+  actus: Actualite[];
+}
+const { actus } = Astro.props;
+---
+
+{actus.length > 0 && (
+  <div id="a-la-une" aria-labelledby="a-la-une-titre">
+    <!-- Titre principal de la page pour Google et les lecteurs d'écran (le visuel, ce sont les offres) -->
+    <h1 class="sr-only">VR Café, salle de réalité virtuelle et escape game à Canet-en-Roussillon, près de Perpignan</h1>
+    <div class="mx-auto max-w-6xl">
+      <div class="flex justify-center text-center mb-3 sm:mb-6 lg:mb-5">
+        <h2
+          id="a-la-une-titre"
+          class="font-display text-xl sm:text-3xl font-extrabold tracking-tight text-white"
+        >
+          Nos actus & <span class="text-shimmer">offres du moment</span>
+        </h2>
+      </div>
+
+      <!-- Mobile : carrousel horizontal (scroll-snap). Desktop : grille, 1re actu mise en avant. -->
+      <ul
+        class="actus-list -mx-4 px-4 scroll-px-4 sm:mx-0 sm:px-0 sm:scroll-px-0 flex gap-4 overflow-x-auto snap-x snap-mandatory no-scrollbar
+               lg:grid lg:grid-cols-3 lg:overflow-visible"
+      >
+        {actus.map((a, i) => (
+          <li
+            class:list={[
+              "actu snap-start shrink-0 w-[85%] sm:w-[60%] lg:w-auto",
+              i === 0 && actus.length > 1 && "lg:col-span-2 lg:row-span-2",
+            ]}
+            data-debut={a.debut}
+            data-fin={a.fin}
+          >
+            <a
+              href={a.cta.href}
+              class:list={[
+                "card-glow group h-full flex flex-col p-4 sm:p-5 transition-transform duration-[var(--dur-base)] ease-[var(--ease-out-soft)] hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-[var(--color-brand-400)] focus-visible:outline-offset-2",
+                i === 0 && "lg:p-8 overflow-hidden",
+              ]}
+            >
+              {i === 0 && (
+                <div
+                  class="absolute -right-20 -top-20 w-72 h-72 rounded-full opacity-25 blur-3xl pointer-events-none -z-10 bg-[var(--color-brand-500)]"
+                  aria-hidden="true"
+                ></div>
+              )}
+              <div class="flex items-center gap-2.5 mb-2.5 sm:mb-4 lg:mb-3">
+                <span
+                  class:list={[
+                    "inline-flex items-center justify-center rounded-2xl bg-gradient-to-br shadow-lg",
+                    a.accent,
+                    i === 0 ? "w-9 h-9 text-lg sm:w-12 sm:h-12 sm:text-2xl" : "w-9 h-9 text-lg sm:w-11 sm:h-11 sm:text-xl lg:w-9 lg:h-9 lg:text-lg",
+                  ]}
+                  aria-hidden="true"
+                >
+                  {a.emoji}
+                </span>
+                <span class="inline-flex rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-white/80">
+                  {a.badge}
+                </span>
+              </div>
+
+              <h3
+                class:list={[
+                  "font-display font-extrabold tracking-tight text-white",
+                  i === 0 ? "text-lg leading-snug sm:text-2xl lg:text-3xl lg:leading-tight" : "text-lg leading-snug sm:text-xl lg:text-lg",
+                ]}
+              >
+                {a.titre}
+              </h3>
+              <p class:list={["mt-1.5 text-sm text-white/70 leading-relaxed line-clamp-3 sm:line-clamp-none sm:mt-2", i === 0 ? "sm:text-base lg:mt-3 lg:max-w-xl" : "lg:mt-1"]}>
+                {a.texte}
+              </p>
+
+              <div class="mt-auto pt-3 sm:pt-5 lg:pt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                {a.mention && (
+                  <span class="text-sm font-semibold text-[var(--color-accent-300)]">{a.mention}</span>
+                )}
+                <span class="inline-flex items-center gap-1.5 text-sm font-semibold text-white group-hover:text-[var(--color-brand-300)] transition-colors">
+                  {a.cta.label}
+                  <svg class="w-4 h-4 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                  </svg>
+                </span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+)}
+
+<style>
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+</style>
+
+<script>
+  // Masque les actus hors de leurs dates (homepage prérendue : le build peut dater).
+  function filtrerActus() {
+    const section = document.getElementById("a-la-une");
+    if (!section) return;
+    const now = Date.now();
+    const items = section.querySelectorAll<HTMLElement>(".actu");
+    let visibles = 0;
+    items.forEach((li) => {
+      const { debut, fin } = li.dataset;
+      const active = (!debut || now >= Date.parse(debut)) && (!fin || now < Date.parse(fin));
+      li.hidden = !active;
+      if (active) visibles++;
+    });
+    section.hidden = visibles === 0;
+    // Plus aucune offre active : on réaffiche le message d'accueil du Hero.
+    const accueil = document.getElementById("hero-accueil");
+    if (accueil) accueil.hidden = visibles > 0;
+  }
+  document.addEventListener("astro:page-load", filtrerActus);
+</script>

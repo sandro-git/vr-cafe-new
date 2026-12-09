@@ -1,10 +1,13 @@
 ---
 import Button from "./Button.astro";
+import Actualites from "./Actualites.astro";
+import { actualitesActives } from "../data/actualites";
 import { loadQuery } from "../sanity/lib/load-query";
 import { GAMES_COUNT_QUERY } from "../sanity/lib/queries";
 
 const { data: gamesCount } = await loadQuery<number | null>({ query: GAMES_COUNT_QUERY });
 const experiencesCount = gamesCount ?? 55;
+const actus = actualitesActives();
 ---
 
 <section class="relative isolate overflow-hidden mesh-bg -mt-16 pt-16">
@@ -32,9 +35,9 @@ const experiencesCount = gamesCount ?? 55;
     aria-hidden="true"
   ></div>
 
-  <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-36">
+  <div class:list={["relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8", actus.length > 0 ? "pt-5 pb-10 sm:py-14 lg:pt-10 lg:pb-16" : "py-14 sm:py-20 lg:py-36"]}>
     <!-- Eyebrow -->
-    <div class="reveal flex justify-center mb-6">
+    <div class="reveal flex justify-center mb-4 sm:mb-6">
       <span class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 backdrop-blur-md px-4 py-1.5 text-xs font-medium text-white/80">
         <span class="relative flex h-2 w-2">
           <span class="absolute inline-flex h-full w-full rounded-full bg-[var(--color-glow-cyan)] opacity-75 animate-ping"></span>
@@ -44,24 +47,30 @@ const experiencesCount = gamesCount ?? 55;
       </span>
     </div>
 
-    <!-- Title -->
-    <h1 class="text-center mx-auto max-w-5xl text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight text-white">
-      Plongez dans
-      <span class="text-shimmer block sm:inline">d'autres mondes.</span>
-      <span class="block text-white/90 text-3xl sm:text-4xl lg:text-5xl font-bold mt-4">
-        Sans bouger de Canet.
-      </span>
-    </h1>
+    <!-- Offres du moment, à la place du message d'accueil (contenu : src/data/actualites.ts) -->
+    <Actualites actus={actus} />
 
-    <!-- Subtitle -->
-    <p class="reveal text-center mx-auto max-w-2xl mt-6 sm:mt-8 text-lg sm:text-xl text-white/70 leading-relaxed">
-      Escape games, free roaming, jeux multi-joueurs : vivez la réalité virtuelle
-      nouvelle génération dans un espace pensé pour vous, en famille, entre amis
-      ou en équipe.
-    </p>
+    <!-- Message d'accueil : affiché seulement s'il n'y a aucune offre active -->
+    <div id="hero-accueil" hidden={actus.length > 0}>
+      <!-- Title -->
+      <h1 class="text-center mx-auto max-w-5xl text-5xl sm:text-6xl lg:text-7xl font-extrabold leading-[1.05] tracking-tight text-white">
+        Plongez dans
+        <span class="text-shimmer block sm:inline">d'autres mondes.</span>
+        <span class="block text-white/90 text-3xl sm:text-4xl lg:text-5xl font-bold mt-4">
+          Sans bouger de Canet.
+        </span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="reveal text-center mx-auto max-w-2xl mt-6 sm:mt-8 text-lg sm:text-xl text-white/70 leading-relaxed">
+        Escape games, free roaming, jeux multi-joueurs : vivez la réalité virtuelle
+        nouvelle génération dans un espace pensé pour vous, en famille, entre amis
+        ou en équipe.
+      </p>
+    </div>
 
     <!-- CTAs -->
-    <div class="reveal mt-8 sm:mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
+    <div class="reveal mt-5 sm:mt-10 flex flex-col sm:flex-row gap-4 justify-center items-center">
       <Button href="/reservation" variant="primary" size="lg" pulse>
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
