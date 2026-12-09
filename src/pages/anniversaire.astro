@@ -7,6 +7,7 @@ import JsonLd from "../components/JsonLd.astro";
 import { graph, businessNode, breadcrumb, service } from "../lib/seo";
 import PageHeader from "../components/PageHeader.astro";
 import Button from "../components/Button.astro";
+import FAQ from "../components/FAQ.astro";
 
 type Tarif = {
   _id: string;
@@ -16,6 +17,46 @@ type Tarif = {
 };
 
 const { data: tarifAnniversaire } = await loadQuery<Tarif | null>({ query: TARIF_ANNIVERSAIRE_QUERY });
+const prixAnniversaire = tarifAnniversaire?.prix ?? 25;
+
+// FAQ anniversaire (affichée + JSON-LD FAQPage via FAQ.astro).
+// Uniquement des infos déjà présentes sur le site. Les réponses à `null` sont des TODO
+// à compléter : elles ne sont ni affichées ni envoyées à Google tant qu'elles sont vides.
+const faqAnniversaire: { question: string; answer: string | null }[] = [
+  {
+    question: "À partir de quel âge peut-on fêter son anniversaire au VR Café ?",
+    answer:
+      "La réalité virtuelle est accessible dès 7 ans (en dessous, les casques sont trop grands). Nous accueillons aussi les anniversaires d'ados et d'adultes, avec des jeux adaptés à chaque âge.",
+  },
+  {
+    question: "Combien de temps dure un anniversaire en réalité virtuelle ?",
+    answer: "La formule anniversaire comprend 60 minutes de jeu en réalité virtuelle.",
+    // TODO(Sandro) : préciser la durée totale sur place (accueil + jeu + gâteau) si utile
+  },
+  {
+    question: "Combien d'enfants peuvent participer ?",
+    // TODO(Sandro) : nombre maximum d'enfants. ⚠️ Le site dit à la fois « jusqu'à 10 personnes »
+    // (bloc « Pourquoi ») et « plus de 6 personnes, contactez-nous » (bloc formule) : à harmoniser.
+    answer: null,
+  },
+  {
+    question: "Combien coûte un anniversaire au VR Café ?",
+    answer: `La formule anniversaire est à ${prixAnniversaire} € par personne, avec un minimum de 5 enfants. Elle comprend 60 minutes de VR et l'accès à toutes les expériences (escape games ou jeux au choix).`,
+  },
+  {
+    question: "Peut-on apporter le gâteau et le goûter ?",
+    answer: "Oui, des tables et des bancs sont mis à disposition pour le gâteau.",
+    // TODO(Sandro) : préciser goûter/boissons (apportés par les parents ? fournis ? en option ?)
+  },
+  {
+    question: "Les parents doivent-ils rester pendant l'anniversaire ?",
+    // TODO(Sandro) : règle d'accompagnement des enfants
+    answer: null,
+  },
+];
+const faqsAffichees = faqAnniversaire.filter(
+  (f): f is { question: string; answer: string } => Boolean(f.answer),
+);
 
 const schema = graph([
   businessNode,
@@ -30,7 +71,7 @@ const schema = graph([
     serviceType: "Anniversaire",
     path: "/anniversaire",
     offer: {
-      price: tarifAnniversaire?.prix ?? 25,
+      price: prixAnniversaire,
       description: "Formule anniversaire, 60 min de VR par personne",
     },
   }),
@@ -38,8 +79,8 @@ const schema = graph([
 ---
 
 <BaseLayout
-  title="Anniversaire en Réalité Virtuelle à Perpignan | VR Café Canet-en-Roussillon"
-  description="Organisez un anniversaire inoubliable en réalité virtuelle à Canet-en-Roussillon, à 10 min de Perpignan. Escape games, jeux VR, formules groupe. Réservez !"
+  title="Anniversaire enfant à Perpignan en réalité virtuelle | VR Café Canet"
+  description="Anniversaire enfant (dès 7 ans), ado ou adulte en réalité virtuelle à Canet-en-Roussillon, à 10 min de Perpignan : escape games VR, 60 min de jeu, espace gâteau. Réservez en ligne."
 >
   <JsonLd schema={schema} />
   <!-- Hero -->
@@ -47,9 +88,9 @@ const schema = graph([
     <div class="flex flex-col items-center">
       <PageHeader
         eyebrow="Anniversaire"
-        title="L'anniversaire dont tout le monde va parler"
-        highlight="tout le monde"
-        subtitle="Fêtez votre anniversaire ou celui de vos proches en réalité virtuelle à Canet-en-Roussillon. Une expérience unique, pour tous les âges, à 10 min de Perpignan."
+        title="Anniversaire enfant en réalité virtuelle près de Perpignan"
+        highlight="réalité virtuelle"
+        subtitle="Fêtez l'anniversaire de votre enfant (dès 7 ans), de votre ado ou le vôtre au VR Café de Canet-en-Roussillon, à 10 min de Perpignan : escape games VR et jeux multijoueurs, 60 minutes de jeu et un espace pour le gâteau."
       >
         <Button href="/reservation-anniversaire" variant="primary" size="lg">Réserver mon anniversaire</Button>
       </PageHeader>
@@ -88,7 +129,7 @@ const schema = graph([
         <div class="card-glow ring-2 ring-[var(--color-brand-500)]/40 p-8 w-full max-w-md">
           <h3 class="text-2xl font-bold text-white mb-2">{tarifAnniversaire?.name ?? "Anniversaire"}</h3>
           <div class="mb-5">
-            <span class="text-4xl font-extrabold text-[var(--color-brand-300)]">{tarifAnniversaire?.prix ?? 25} €</span>
+            <span class="text-4xl font-extrabold text-[var(--color-brand-300)]">{prixAnniversaire} €</span>
             <span class="text-base font-normal text-white/55">/pers.</span>
           </div>
           <ul class="text-white/75 space-y-2.5 mb-7">
@@ -137,6 +178,13 @@ const schema = graph([
       </div>
     </div>
   </section>
+
+  <FAQ
+    faqs={faqsAffichees}
+    title="Anniversaire enfant : vos questions"
+    subtitle="Âge, durée, prix, gâteau : l'essentiel avant de réserver."
+    ctaLink="/contact"
+  />
 
   <!-- CTA final -->
   <section class="bg-[var(--color-surface)] py-16 px-4">

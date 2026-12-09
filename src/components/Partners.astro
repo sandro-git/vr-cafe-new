@@ -13,8 +13,16 @@ const { data: editeurs } = await loadQuery<Editeur[]>({ query: PARTENAIRES_QUERY
 
 if (!editeurs || editeurs.length === 0) return;
 
+// Dimensions d'origine lues dans la ref Sanity (« image-<id>-2486x646-webp ») :
+// largeur/hauteur explicites sur <img> → pas de décalage de mise en page (CLS)
+const ratio = (logo: any) => {
+  const m = /-(\d+)x(\d+)-/.exec(logo?.asset?._ref ?? "");
+  return m ? Number(m[1]) / Number(m[2]) : 3;
+};
+
 const partners = editeurs.map((e) => ({
   src: urlForImage(e.logo).height(96).auto("format").url(),
+  width: Math.round(48 * ratio(e.logo)),
   alt: `${e.name} logo`,
   href: e.siteUrl || "#",
   label: e.name || "Partenaire",
@@ -52,7 +60,7 @@ const loop = [...partners, ...partners];
           tabindex={i >= partners.length ? -1 : 0}
           class="shrink-0 opacity-60 hover:opacity-100 transition-opacity duration-[var(--dur-base)] grayscale hover:grayscale-0"
         >
-          <img src={p.src} alt={p.alt} class="h-10 lg:h-12 w-auto" height={48} loading="eager" />
+          <img src={p.src} alt={p.alt} class="h-10 lg:h-12 w-auto" width={p.width} height={48} loading="lazy" decoding="async" />
         </a>
       ))}
     </div>

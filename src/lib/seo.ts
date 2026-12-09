@@ -34,6 +34,12 @@ export const businessNode: SchemaNode = {
   priceRange: "€€",
   hasMap:
     "https://maps.google.com/?q=VR+Café+2+rue+du+Pilou+66140+Canet-en-Roussillon",
+  // TODO(Sandro) : ajouter l'URL de la fiche Google Business Profile (lien « Partager » → maps.app.goo.gl/… ou ?cid=…)
+  sameAs: [
+    "https://www.facebook.com/vrcafe66",
+    "https://www.instagram.com/vrcafe66/",
+    "https://www.tripadvisor.fr/Attraction_Review-g580352-d27158850-Reviews-VR_Cafe-Canet_en_Roussillon_Pyrenees_Orientales_Occitanie.html",
+  ],
   openingHoursSpecification: [
     {
       "@type": "OpeningHoursSpecification",

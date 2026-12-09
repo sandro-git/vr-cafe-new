@@ -27,7 +27,9 @@ export default defineConfig({
     filter: (page) =>
       !page.includes('/admin') &&
       !page.includes('/contact/merci') &&
-      !page.includes('/cadeaux/merci'),
+      !page.includes('/cadeaux/merci') &&
+      // Page personnelle (lien d'annulation reçu par email), en noindex
+      !page.includes('/reservation/annulation'),
   })],
 
   vite: {

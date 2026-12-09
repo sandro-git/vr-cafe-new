@@ -12,10 +12,18 @@ interface Props {
 const {
   title = "VR Café Canet-en-Roussillon — Salle de Réalité Virtuelle & Escape Game | Perpignan",
   description = "Vivez une expérience VR inoubliable à Canet-en-Roussillon. Escape game, jeux multijoueurs, anniversaires & team building. Réservez en ligne !",
-  canonical = Astro.url.href,
   ogImage = "https://vr-cafe.fr/og-image.jpg",
   noindex = false,
 } = Astro.props;
+
+// Canonical toujours absolue sur le domaine canonique (`site`), sans requête ni ancre
+// (ex. ?rwg_token=… de Réserver avec Google), sans « .html » ni slash final.
+// Avec build.format "file", Astro.url.pathname vaut "/anniversaire.html" au prérendu.
+const canonicalPath = new URL(Astro.props.canonical ?? Astro.url.href, Astro.site).pathname
+  .replace(/(^|\/)index\.html$/, "$1")
+  .replace(/\.html$/, "")
+  .replace(/(.)\/+$/, "$1");
+const canonical = new URL(canonicalPath, Astro.site).href;
 
 const GA_ID = import.meta.env.PUBLIC_GA_ID;
 const isProd = import.meta.env.PROD;
