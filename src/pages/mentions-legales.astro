@@ -1,0 +1,74 @@
+---
+export const prerender = true;
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LegalPage from "../components/LegalPage.astro";
+---
+
+<BaseLayout
+  title="Mentions légales — VR Café Canet-en-Roussillon"
+  description="Mentions légales du site vr-cafe.fr : éditeur SAS VR CAFE à Canet-en-Roussillon, directeur de la publication, hébergeur Netlify, propriété intellectuelle."
+  canonical="https://vr-cafe.fr/mentions-legales"
+>
+  <LegalPage
+    eyebrow="Informations légales"
+    title="Mentions légales"
+    highlight="légales"
+    updatedAt="16 décembre 2026"
+  >
+    <h2>Éditeur du site</h2>
+    <div class="legal-card">
+      <p>
+        <strong>SAS VR CAFE</strong> — société par actions simplifiée<br />
+        Siège social : 2 rue du Pilou, 66140 Canet-en-Roussillon<br />
+        SIREN : 881 436 646<br />
+        SIRET : 881 436 646 00023<br />
+        {/* TODO : ajouter le capital social (montant inconnu, à confirmer avant de l'afficher) */}
+        {/* TODO : ajouter le numéro de TVA intracommunautaire (inconnu, à confirmer avant de l'afficher) */}
+        Email : <a href="mailto:contact@vr-cafe.fr">contact@vr-cafe.fr</a><br />
+        Téléphone : <a href="tel:+33671410695">06 71 41 06 95</a>
+      </p>
+      <p>Directeur de la publication : Sandro Das Neves, Président.</p>
+    </div>
+
+    <h2>Hébergeur</h2>
+    <div class="legal-card">
+      <p>
+        <strong>Netlify, Inc.</strong><br />
+        512 2nd Street, Suite 200<br />
+        San Francisco, CA 94107, États-Unis<br />
+        <a href="https://www.netlify.com" target="_blank" rel="noopener noreferrer">www.netlify.com</a>
+      </p>
+    </div>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>
+      L'ensemble des éléments du site vr-cafe.fr (textes, photographies, vidéos, logos, graphismes, mise en page) est
+      la propriété de SAS VR CAFE ou est utilisé avec l'autorisation de leurs titulaires. Toute reproduction,
+      représentation, modification ou diffusion, totale ou partielle, sans autorisation écrite préalable est
+      interdite et peut constituer une contrefaçon (articles L. 335-2 et suivants du Code de la propriété
+      intellectuelle).
+    </p>
+    <p>
+      Les noms, visuels et marques des jeux en réalité virtuelle présentés sur le site appartiennent à leurs éditeurs
+      respectifs et ne sont cités qu'à titre d'information.
+    </p>
+
+    <h2>Liens externes</h2>
+    <p>
+      Le site peut contenir des liens vers d'autres sites (réseaux sociaux, YouTube, partenaires). VR Café n'est pas
+      responsable de leur contenu ni de leurs pratiques en matière de données personnelles.
+    </p>
+
+    <h2>Données personnelles et cookies</h2>
+    <p>
+      Pour savoir comment nous traitons vos données et utilisons les cookies, consultez notre
+      <a href="/confidentialite">politique de confidentialité</a>.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      Pour toute question sur le site : <a href="mailto:contact@vr-cafe.fr">contact@vr-cafe.fr</a> ou
+      <a href="/contact">formulaire de contact</a>.
+    </p>
+  </LegalPage>
+</BaseLayout>
