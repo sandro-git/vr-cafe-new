@@ -1,0 +1,231 @@
+---
+export const prerender = true;
+import BaseLayout from "../layouts/BaseLayout.astro";
+import LegalPage from "../components/LegalPage.astro";
+---
+
+<BaseLayout
+  title="Politique de confidentialité — VR Café Canet-en-Roussillon"
+  description="Comment VR Café (SAS VR CAFE) collecte et protège vos données personnelles : réservations, contact, bons cadeaux, emails, cookies, vos droits RGPD."
+  canonical="https://vr-cafe.fr/confidentialite"
+>
+  <LegalPage
+    eyebrow="Informations légales"
+    title="Politique de confidentialité"
+    highlight="confidentialité"
+    subtitle="Quelles données nous collectons, pourquoi, combien de temps nous les gardons et comment exercer vos droits."
+    updatedAt="16 décembre 2026"
+  >
+    <h2>1. Responsable du traitement</h2>
+    <div class="legal-card">
+      <p>
+        <strong>SAS VR CAFE</strong><br />
+        2 rue du Pilou, 66140 Canet-en-Roussillon<br />
+        SIREN 881 436 646<br />
+        Représentée par Sandro Das Neves, Président<br />
+        Contact : <a href="mailto:contact@vr-cafe.fr">contact@vr-cafe.fr</a>
+      </p>
+    </div>
+    <p>
+      Cette politique s'applique au site <a href="https://vr-cafe.fr">vr-cafe.fr</a> et aux services qui lui sont
+      liés (réservation en ligne, bons cadeaux, emails, assistant WhatsApp). Nous ne vendons ni ne louons vos données.
+    </p>
+
+    <h2>2. Données collectées et finalités</h2>
+
+    <h3>Réservation en ligne</h3>
+    <p>
+      Formulaires de réservation (session classique, anniversaire, groupes) : <strong>nom, adresse email, numéro de
+      téléphone</strong>, date, heure, durée, nombre de joueurs, type de casque, et le champ libre « Notes » si vous
+      le remplissez (par exemple le prénom et l'âge de l'enfant pour un anniversaire). Ces données servent à gérer
+      votre réservation, vous envoyer l'email de confirmation avec les liens de modification et d'annulation, et
+      organiser le planning de l'équipe (agenda interne). Nous tenons aussi un fichier clients (historique de vos
+      réservations) pour vous reconnaître lors d'une nouvelle réservation.
+    </p>
+    <ul>
+      <li><strong>Base légale</strong> : exécution du contrat (votre réservation) ; intérêt légitime pour le fichier clients.</li>
+      <li><strong>Durée</strong> : 3 ans après votre dernier contact ou votre dernière réservation, puis suppression ;
+        les éléments ayant une valeur comptable sont conservés 10 ans.</li>
+    </ul>
+
+    <h3>Formulaire de contact</h3>
+    <p>
+      <strong>Adresse email, sujet et message</strong>. Ils nous sont transmis par email pour répondre à votre demande.
+      Un champ caché et un jeton de sécurité servent uniquement à bloquer les robots ; ils ne contiennent aucune
+      donnée vous concernant.
+    </p>
+    <ul>
+      <li><strong>Base légale</strong> : intérêt légitime (répondre à vos demandes) ou mesures précontractuelles si vous demandez un devis.</li>
+      <li><strong>Durée</strong> : 3 ans après le dernier échange.</li>
+    </ul>
+
+    <h3>Achat de bons cadeaux</h3>
+    <p>
+      <strong>Nom et email de l'acheteur, nom du bénéficiaire, message personnalisé</strong> (facultatif), offre
+      choisie, montant, code du bon, dates d'achat, de validité et d'utilisation. Le paiement est réalisé sur la page
+      sécurisée de notre prestataire <strong>SumUp</strong> : <strong>VR Café ne reçoit ni ne stocke aucune donnée
+      bancaire</strong> (numéro de carte, date d'expiration, cryptogramme). Nous recevons seulement la confirmation du
+      paiement et sa référence, utilisée aussi en cas de remboursement.
+    </p>
+    <ul>
+      <li><strong>Base légale</strong> : exécution du contrat ; obligation légale pour les pièces comptables.</li>
+      <li><strong>Durée</strong> : 3 ans après la fin de validité ou l'utilisation du bon ; 10 ans pour les pièces comptables (ventes, remboursements).</li>
+    </ul>
+
+    <h3>Emails transactionnels et newsletter</h3>
+    <p>
+      Les emails liés à votre réservation ou à votre bon cadeau (confirmation, modification, annulation, envoi du bon)
+      sont envoyés via <strong>Mailjet</strong>. Lorsque vous réservez, votre nom, votre email et votre nombre de
+      réservations sont ajoutés à notre liste de contacts Mailjet, afin de vous envoyer occasionnellement nos
+      actualités et offres pour des services similaires. Chaque email promotionnel contient un lien de
+      désinscription ; vous pouvez aussi vous opposer à tout moment en nous écrivant.
+    </p>
+    <ul>
+      <li><strong>Base légale</strong> : exécution du contrat (emails transactionnels) ; intérêt légitime pour la prospection de nos clients sur des services analogues (article L. 34-5 du Code des postes et des communications électroniques).</li>
+      <li><strong>Durée</strong> : 3 ans après votre dernier contact ; désinscription prise en compte immédiatement.</li>
+    </ul>
+
+    <h3>Assistant WhatsApp</h3>
+    <p>
+      Si vous nous écrivez sur WhatsApp, un assistant automatique peut répondre à vos questions (tarifs, horaires).
+      Votre <strong>numéro de téléphone et vos derniers messages</strong> (10 au maximum) sont conservés pour suivre la
+      conversation, et les messages sont traités par notre prestataire d'intelligence artificielle
+      <strong>Anthropic</strong> pour générer la réponse.
+    </p>
+    <ul>
+      <li><strong>Base légale</strong> : intérêt légitime (répondre rapidement à vos questions).</li>
+      <li><strong>Durée</strong> : au plus 3 ans après le dernier échange.</li>
+    </ul>
+
+    <h3>Avis Google</h3>
+    <p>
+      Nous affichons et répondons aux avis publiés sur notre fiche Google. Le nom public de l'auteur, la note et le
+      texte de l'avis sont récupérés depuis Google pour être affichés sur le site et pour préparer nos réponses
+      (avec l'aide d'Anthropic). Base légale : intérêt légitime. Durée : tant que l'avis est publié sur Google.
+    </p>
+
+    <h3>Notifications web push</h3>
+    <p>
+      Les notifications push ne concernent que l'équipe du VR Café (alerte de nouvelle réservation sur les appareils
+      du personnel). <strong>Aucune notification n'est proposée aux visiteurs</strong> et aucune donnée de visiteur
+      n'est collectée à ce titre.
+    </p>
+
+    <h3>Mesure d'audience</h3>
+    <p>
+      Nous utilisons <strong>Google Analytics 4</strong>, chargé via <strong>Google Tag Manager</strong>, pour mesurer la
+      fréquentation du site (pages vues, provenance, type d'appareil, ville approximative). Ces outils déposent des
+      cookies (voir la section Cookies). Base légale : votre consentement. Durée : 14 mois maximum pour les données
+      d'audience, 13 mois maximum pour les cookies.
+    </p>
+
+    <h3>Vidéos YouTube</h3>
+    <p>
+      Certaines pages présentent des vidéos YouTube. Seule une image d'aperçu est affichée au chargement ; le lecteur
+      YouTube (Google) n'est chargé qu'au moment où vous cliquez sur la vidéo. YouTube peut alors déposer des cookies
+      et collecter des données de navigation selon sa propre politique de confidentialité.
+    </p>
+
+    <h3>Données techniques</h3>
+    <p>
+      Notre hébergeur enregistre des journaux techniques (adresse IP, pages demandées, date et heure) nécessaires à la
+      sécurité et au bon fonctionnement du site. Base légale : intérêt légitime. Durée : quelques semaines au plus.
+    </p>
+
+    <h2>3. Destinataires et sous-traitants</h2>
+    <p>
+      Vos données sont accessibles uniquement à l'équipe du VR Café, et à nos prestataires techniques, dans la
+      limite de ce qui est nécessaire à leur mission :
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Prestataire</th><th>Rôle</th><th>Localisation</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Netlify, Inc.</td><td>Hébergement du site et des fonctions serveur</td><td>États-Unis</td></tr>
+          <tr><td>Supabase, Inc.</td><td>Base de données (réservations, clients, bons cadeaux)</td><td>Infrastructure cloud, société américaine</td></tr>
+          <tr><td>Sanity AS</td><td>Gestion des contenus du site (aucune donnée client)</td><td>Norvège / États-Unis</td></tr>
+          <tr><td>Mailjet (Sinch)</td><td>Envoi des emails et newsletter</td><td>Union européenne</td></tr>
+          <tr><td>SumUp</td><td>Paiement en ligne des bons cadeaux</td><td>Union européenne</td></tr>
+          <tr><td>Google (Ireland Ltd / LLC)</td><td>Mesure d'audience, vidéos YouTube, agenda interne, avis Google</td><td>Union européenne / États-Unis</td></tr>
+          <tr><td>Anthropic</td><td>Intelligence artificielle (assistant WhatsApp, aide aux réponses aux avis)</td><td>États-Unis</td></tr>
+          <tr><td>Meta (WhatsApp)</td><td>Messagerie WhatsApp</td><td>Union européenne / États-Unis</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nous pouvons aussi transmettre des données aux autorités lorsque la loi l'exige.</p>
+
+    <h2>4. Transferts hors de l'Union européenne</h2>
+    <p>
+      Certains prestataires sont établis aux États-Unis ou peuvent y traiter des données. Ces transferts sont
+      encadrés par la décision d'adéquation <strong>EU-U.S. Data Privacy Framework</strong> lorsque le prestataire y
+      est certifié, et à défaut par les <strong>clauses contractuelles types</strong> adoptées par la Commission
+      européenne, complétées si nécessaire par des mesures de sécurité supplémentaires (chiffrement des échanges
+      notamment). Vous pouvez nous demander plus d'informations sur ces garanties.
+    </p>
+
+    <h2>5. Sécurité</h2>
+    <p>
+      Les échanges avec le site sont chiffrés (HTTPS). L'accès aux réservations et aux fichiers clients est réservé à
+      l'équipe, via un espace protégé par mot de passe ; la base de données n'est pas lisible publiquement.
+    </p>
+
+    <h2>6. Vos droits</h2>
+    <p>Conformément au RGPD et à la loi Informatique et Libertés, vous disposez des droits suivants :</p>
+    <ul>
+      <li><strong>accès</strong> : savoir quelles données nous détenons sur vous et en obtenir une copie ;</li>
+      <li><strong>rectification</strong> : corriger des données inexactes ;</li>
+      <li><strong>effacement</strong> : demander la suppression de vos données (sauf celles que la loi nous oblige à conserver) ;</li>
+      <li><strong>opposition</strong> : vous opposer à un traitement fondé sur notre intérêt légitime, et à tout moment à la prospection ;</li>
+      <li><strong>limitation</strong> : demander le gel temporaire d'un traitement ;</li>
+      <li><strong>portabilité</strong> : recevoir les données que vous nous avez fournies dans un format lisible par machine ;</li>
+      <li><strong>retrait du consentement</strong> à tout moment, pour les traitements fondés sur celui-ci ;</li>
+      <li><strong>directives post-mortem</strong> sur le sort de vos données après votre décès.</li>
+    </ul>
+    <p>
+      Pour exercer ces droits, écrivez-nous à <a href="mailto:contact@vr-cafe.fr">contact@vr-cafe.fr</a> en précisant
+      votre demande. Nous répondons dans un délai d'un mois. Nous pourrons vous demander de justifier de votre
+      identité en cas de doute.
+    </p>
+    <p>
+      Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de la
+      <strong>CNIL</strong> (Commission nationale de l'informatique et des libertés), 3 place de Fontenoy, TSA 80715,
+      75334 Paris Cedex 07, ou en ligne sur <a href="https://www.cnil.fr/fr/plaintes" target="_blank" rel="noopener noreferrer">cnil.fr</a>.
+    </p>
+
+    <h2>7. Cookies</h2>
+    <p>Un cookie est un petit fichier déposé sur votre appareil lors de la visite d'un site. Sur vr-cafe.fr :</p>
+    <ul>
+      <li><strong>Mesure d'audience (Google Analytics / Google Tag Manager)</strong> : cookies <code>_ga</code> et
+        <code>_ga_*</code>, durée maximale 13 mois, pour compter les visites et comprendre l'usage du site.</li>
+      <li><strong>YouTube</strong> : cookies déposés par Google uniquement si vous lancez une vidéo.</li>
+      <li><strong>Espace d'administration</strong> : un cookie de session strictement nécessaire, réservé à l'équipe du VR Café ; il n'est jamais déposé chez les visiteurs.</li>
+    </ul>
+    <p>
+      Nous n'utilisons pas de cookies publicitaires. Vous pouvez à tout moment supprimer ou bloquer les cookies dans
+      les réglages de votre navigateur, ou désactiver Google Analytics avec le
+      <a href="https://tools.google.com/dlpage/gaoptout?hl=fr" target="_blank" rel="noopener noreferrer">module de désactivation proposé par Google</a>.
+      Le refus des cookies de mesure d'audience n'empêche pas d'utiliser le site ni de réserver.
+    </p>
+
+    <h2>8. Données issues de Facebook et Instagram</h2>
+    <p>
+      VR Café utilise une application Meta nommée <strong>« Hermes VR Café »</strong>. Elle sert uniquement à publier
+      les contenus de nos propres pages Facebook et Instagram (photos, actualités, offres).
+      <strong>Aucune donnée personnelle des utilisateurs de Facebook ou d'Instagram n'est collectée</strong> par cette
+      application.
+    </p>
+    <p>
+      <strong>Suppression des données</strong> : si vous souhaitez que nous supprimions toute donnée vous concernant
+      liée à Facebook ou Instagram, écrivez à <a href="mailto:contact@vr-cafe.fr">contact@vr-cafe.fr</a>. Votre
+      demande est traitée sous 30 jours et nous vous confirmons la suppression par email.
+    </p>
+
+    <h2>9. Modification de cette politique</h2>
+    <p>
+      Nous pouvons mettre à jour cette politique, par exemple lorsqu'un service change. La date de dernière mise à
+      jour figure en haut de la page. Voir aussi nos <a href="/mentions-legales">mentions légales</a>.
+    </p>
+  </LegalPage>
+</BaseLayout>
